@@ -29,6 +29,7 @@ VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDK
 |---|---|
 | [starter-kit/](starter-kit/) | One-page entry point: fetch pinned sources, run the vcp-sdk test suite and the LTEP-CA01 offline checks, report results with a template. |
 | [independent-verifier/](independent-verifier/) | A verifier written from the VCP v1.2 specification and public standards (RFC 8785 / 6962 / 9162 / 8032) without using the vcp-sdk source, plus a runner that checks it against every published test vector. |
+| [conformance-checklist.md](conformance-checklist.md) | Self-assessment checklist (61 items): what a verifier or producer implementation must satisfy to call itself VCP v1.2-conformant, with a check method and specification basis per item. Conformance is not certification. |
 
 ## Quick start
 
@@ -87,9 +88,11 @@ Verified on Python 3.12.3 / Node v24.22.1 at the pinned commits
   required part of the design but outside the SDK's scope, so
   well-formed records verify as INDETERMINATE until an anchor is
   supplied. That is by design, not a failure.
-- **No conformance checklist yet.** There is no published conformance
-  criteria document; a green run shows self-consistency at the pinned
-  commits, nothing more.
+- **Conformance checklist is self-assessment only.**
+  [conformance-checklist.md](conformance-checklist.md) states the
+  criteria an implementation should meet, but there is no certification
+  programme; a green run shows self-consistency at the pinned commits,
+  nothing more.
 - VAP is Draft 3 and LTEP is a pre-adoption proposal; neither should
   be read as an adopted standard.
 
