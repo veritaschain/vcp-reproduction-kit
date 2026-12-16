@@ -62,7 +62,8 @@ cd ../independent-verifier
 
 First verified on 16 December 2026 with Python 3.12.3 / Node v24.22.1 at the
 pinned commits (vcp-sdk `adc72f0`, vap-spec `5f3ec28`), and rerun on
-17 December 2026 with Python 3.13.18 / Node v22.23.5. Full records:
+17 December 2026 with Python 3.13.18 / Node v22.23.5 and, on GitHub-hosted
+runners, with Python 3.10, 3.12 and 3.13 / Node v24.22.3. Full records:
 [starter-kit/VERIFICATION.md](starter-kit/VERIFICATION.md) and
 [independent-verifier/RESULTS.md](independent-verifier/RESULTS.md).
 A [workflow](.github/workflows/reproduce.yml) reruns the kit on GitHub-hosted

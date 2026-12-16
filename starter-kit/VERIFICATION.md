@@ -11,6 +11,27 @@ Who ran what:
   the preparer of this kit, acting at the request of the VSO side.
 - **Run 3 and Run 4 (17 December 2026, after publication):** an AI assistant
   (Claude, Anthropic) working at VSO's request in a cloud workspace.
+- **Run 5 (17 December 2026):** the repository's own workflow on
+  GitHub-hosted runners.
+
+## Run 5 — 2026-12-17 01:44 JST (GitHub-hosted runners, Node.js 24)
+
+[Workflow run 49849994560](https://github.com/veritaschain/vcp-reproduction-kit/actions/runs/49849994560)
+at commit `84f6c91`, on `ubuntu-26.04` with Node.js v24.22.3 and three Python
+versions. Each job ran `./fetch.sh` (locked dependencies), `./run.sh` with
+`PIP_NO_INDEX=1`, and the SDK-independent verifier.
+
+| Python | sdk-tests | ca01-verify | ca01-controls | Verifier |
+|---|---|---|---|---|
+| 3.10.22 | 357 passed, 6 subtests passed | 8 signatures, 9 SHA-256 fields | 58 of 58 | 5,366 / 5,366 |
+| 3.12.16 | 357 passed, 6 subtests passed | 8 signatures, 9 SHA-256 fields | 58 of 58 | 5,366 / 5,366 |
+| 3.13.18 | 357 passed, 6 subtests passed | 8 signatures, 9 SHA-256 fields | 58 of 58 | 5,366 / 5,366 |
+
+This is the first recorded run of the locked flow on Node.js 24 and on
+Python 3.10 and 3.12. macOS and Windows remain untested. The workflow's first
+attempt (run 49848565690) passed fetch and run and then failed in its own
+comparison step, which expected the Node.js 22 summary format; the kit's
+scripts were not at fault.
 
 ## Run 4 — 2026-12-17 01:33 JST (locked dependencies)
 
@@ -53,7 +74,8 @@ as `latest`. The tests were not rerun in that mode.
 
 Not tested in this run: Python 3.10 to 3.12, macOS, Windows, Node.js 24.
 The lock file was resolved for Python 3.10 and later on all three platforms,
-but only the Python 3.13 / Linux lines were exercised here.
+but only the Python 3.13 / Linux lines were exercised here. Run 5 covers
+Python 3.10 and 3.12 and Node.js 24 on Linux.
 
 ## Run 3 — 2026-12-17 01:17 JST (kit as published)
 
