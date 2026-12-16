@@ -48,9 +48,10 @@ jobs:
           grep -F '"dependency_mode": "locked"' results/summary.json
           grep -E '^357 passed' results/sdk-tests.log
           grep -F 'Verified 8 Ed25519 signatures and 9 SHA-256 fields' results/ca01-verify.log
-          grep -E '^# tests 58$' results/ca01-controls.log
-          grep -E '^# pass 58$' results/ca01-controls.log
-          grep -E '^# fail 0$' results/ca01-controls.log
+          # Node.js 22 prints "# tests 58"; Node.js 24 prints "ℹ tests 58".
+          grep -E ' tests 58$' results/ca01-controls.log
+          grep -E ' pass 58$' results/ca01-controls.log
+          grep -E ' fail 0$' results/ca01-controls.log
       - name: Run the SDK-independent verifier against every vector
         working-directory: independent-verifier
         run: |
