@@ -39,7 +39,7 @@
    the published vectors (`vectors.json`, `hostile.json`,
    `interoperability-boundaries.json`); the
    [reproduction kit](https://github.com/veritaschain/vcp-reproduction-kit)
-   runs the first-party suite and an independent verifier against all
+   runs the first-party suite and a first-party SDK-independent verifier against all
    5,366 vector cases.
 3. Record PASS / FAIL / N-A per item, plus your interpretation choices.
 4. A claim should name: class, specification version, SDK/vector commit
@@ -134,13 +134,15 @@
 
 ## 8. Long-term evidence / LTEP viewpoint (optional, proposal stage)
 
-LTEP is a pre-adoption proposal in VAP v1.2.0 Draft 3. Nothing in this
+LTEP is unadopted research published in vap-spec
+([proposals/ltep](https://github.com/veritaschain/vap-spec/blob/main/proposals/ltep/README.md)).
+It is not part of VAP v1.2.0 Draft 3, whose text does not mention it. Nothing in this
 section is required for VCP v1.2 conformance. It records what a long-term
 verifier would additionally need, so implementers can state their position.
 
 | # | Item | Check | Basis |
 |---|---|---|---|
-| 8.1 | Records identify the registration policy in force at registration time (policy ID + retrievable policy text/version) | LTEP-CA01 exercise | VAP Draft 3 §4.3.2 (LTEP); spec §5.5 |
+| 8.1 | Records identify the registration policy in force at registration time (policy ID + retrievable policy text/version) | LTEP-CA01 exercise | LTEP proposal (unadopted; "historical policy" rows); VCP spec §5.5 |
 | 8.2 | Key history / trust anchors at registration time are retrievable offline after key rollover | LTEP-CA01; open question in SCITT thread | LTEP proposal |
 | 8.3 | Approval/registration timestamps are independently evidenced, not only producer-asserted | LTEP-CA01 (approval observed 3 min after deploy record) | LTEP-CA01 |
 | 8.4 | Synthetic-case reproduction: LTEP-CA01 checker passes offline (8 signatures, 9 SHA-256 references, control tests) | Reproduction kit `run.sh ca01` | vap-spec experiments/ltep/ca01 |
@@ -165,7 +167,7 @@ it matches the SDK's declared choice (I-1..I-7).
 
 - **Verifier, vector-matched:** all V/B items in §2–§7 PASS against the
   published vectors at a named commit, interpretation sheet complete.
-  This is the level the first-party independent verifier demonstrates
+  This is the level the first-party SDK-independent verifier demonstrates
   (5,366/5,366) — as first-party work, not an external implementation.
 - **Producer, self-consistent:** all P/B items PASS, plus anchored batches
   at tier frequency with retrievable proofs. No public test currently

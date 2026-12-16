@@ -1,7 +1,7 @@
 # VCP Reproduction Kit
 
-Reproduction starter kit and independent verifier for the VeritasChain
-Protocol (VCP) / Verifiable AI Provenance Framework (VAP).
+Reproduction starter kit and SDK-independent verifier (both first-party) for
+the VeritasChain Protocol (VCP) / Verifiable AI Provenance Framework (VAP).
 
 **This is first-party material.** It was prepared by the VeritasChain
 Standards Organization (VSO) side to make independent reproduction
@@ -9,26 +9,37 @@ possible. It is not itself independent reproduction, and it does not
 certify conformance. We are seeking reproduction reports from people
 outside the project — see [Reporting your results](#reporting-your-results).
 
+"SDK-independent" describes the code only: the second verifier was written
+without the vcp-sdk source. It does not mean organizationally independent.
+The directory keeps its original name, `independent-verifier/`, so that
+existing links and commands continue to work.
+
 ## 日本語要約
 
-VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDKを使わず
-仕様から書いた独立検証器です。まず [starter-kit/](starter-kit/) の
+VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDKのソースを
+使わず仕様から書いた検証器です。どちらも第一者（VSO側）が作成したもので、
+第三者による独立検証ではありません。「SDK非依存」はコードの話であり、
+組織としての独立を意味しません。まず [starter-kit/](starter-kit/) の
 `./fetch.sh && ./run.sh` で固定コミットのSDKテストとLTEP-CA01検証を
 実行し、次に [independent-verifier/](independent-verifier/) で
 テストベクター全件との一致を確認できます。再現結果は
-[starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md) の様式で
+[報告フォーム](https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml)
+（項目は [starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md) と同じ）で
 報告してください。
 
 正直な現状: VCP v1.2は仕様GAですが、**外部実装はゼロ、実際の手続きで
-受理されたEvidence Packもゼロ**です。VAPはDraft 3、LTEPは正式採用前の
-提案です。テストベクターはfirst-party実装から生成されたものです。
+受理されたEvidence Packもゼロ**です。独立した検証・再現の件数は、VSOは
+公表していません（[2026年12月15日のメモ](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)）。
+このキットへの再現報告は、2026年12月17日時点で受け取っていません。
+VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装
+から生成されたものです。
 
 ## Contents
 
 | Directory | What it is |
 |---|---|
-| [starter-kit/](starter-kit/) | One-page entry point: fetch pinned sources, run the vcp-sdk test suite and the LTEP-CA01 offline checks, report results with a template. |
-| [independent-verifier/](independent-verifier/) | A verifier written from the VCP v1.2 specification and public standards (RFC 8785 / 6962 / 9162 / 8032) without using the vcp-sdk source, plus a runner that checks it against every published test vector. |
+| [starter-kit/](starter-kit/) | One-page entry point: fetch pinned sources and hash-locked dependencies, run the vcp-sdk test suite and the LTEP-CA01 offline checks, report results with a form. |
+| [independent-verifier/](independent-verifier/) | The SDK-independent verifier (first-party): written from the VCP v1.2 specification, the SDK's published `INTERPRETATIONS.md` and public standards (RFC 8785 / 6962 / 9162 / 8032) without using the vcp-sdk source, plus a runner that checks it against every published test vector. |
 | [conformance-checklist.md](conformance-checklist.md) | Self-assessment checklist (61 items): what a verifier or producer implementation must satisfy to call itself VCP v1.2-conformant, with a check method and specification basis per item. Conformance is not certification. |
 
 ## Quick start
@@ -40,34 +51,37 @@ access for the fetch step only. Details in
 ```sh
 cd starter-kit
 ./fetch.sh   # network: clone vcp-sdk and vap-spec at pinned commits,
-             #          download dependency wheels
+             #          download the hash-locked dependency wheels
 ./run.sh     # offline: SDK tests + LTEP-CA01 checks, writes results/
 
 cd ../independent-verifier
 ../starter-kit/.venv/bin/python run_vectors.py
 ```
 
-## Results so far (first-party, 2026-12-16)
+## Results so far (first-party)
 
-Verified on Python 3.12.3 / Node v24.22.1 at the pinned commits
-(vcp-sdk `adc72f0`, vap-spec `5f3ec28`). Full records:
+First verified on 16 December 2026 with Python 3.12.3 / Node v24.22.1 at the
+pinned commits (vcp-sdk `adc72f0`, vap-spec `5f3ec28`), and rerun on
+17 December 2026 with Python 3.13.18 / Node v22.23.5. Full records:
 [starter-kit/VERIFICATION.md](starter-kit/VERIFICATION.md) and
 [independent-verifier/RESULTS.md](independent-verifier/RESULTS.md).
+A [workflow](.github/workflows/reproduce.yml) reruns the kit on GitHub-hosted
+runners for every change and once a week; that is also first-party.
 
 - **vcp-sdk test suite: 357 tests passed** (including test-vector,
   hostile-input, and interoperability-boundary suites), fully offline
   after the fetch step.
 - **LTEP-CA01 synthetic case: verified.** 8 Ed25519 signatures and
   9 SHA-256 digest references matched; 58 control tests passed.
-- **Independent verifier: 5,366 / 5,366 test-vector cases matched**
-  the SDK's expected results, with zero mismatches — JCS
+- **SDK-independent verifier (first-party): 5,366 / 5,366 test-vector
+  cases matched** the SDK's expected results, with zero mismatches — JCS
   canonicalization, Merkle roots and inclusion/consistency proofs,
   Ed25519 acceptance/rejection, hostile inputs, and interoperability
   boundaries.
 
 ## Honest limitations
 
-- **First-party authorship.** Both the starter kit and the independent
+- **First-party authorship.** Both the starter kit and the SDK-independent
   verifier were prepared on the VSO side, and the test vectors were
   generated by the first-party implementation. Matching results show
   that a separate implementation written from the specification plus
@@ -75,6 +89,11 @@ Verified on Python 3.12.3 / Node v24.22.1 at the pinned commits
   not count as third-party reproduction or as an external
   implementation. External implementations remain at zero, and no
   Evidence Pack has been accepted in a real procedure.
+- **No count of independent reproductions.** VSO reports no count of
+  independent verifications or reproductions
+  ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)).
+  As of 17 December 2026 no reproduction report for this kit has been
+  received.
 - **Interpretation dependence.** The verifier follows the choices
   declared in vcp-sdk's `INTERPRETATIONS.md` (I-1 to I-7). Where the
   specification text and the SDK diverge — for example the illustrative
@@ -99,17 +118,29 @@ Verified on Python 3.12.3 / Node v24.22.1 at the pinned commits
 ## Reporting your results
 
 If you run the kit — especially if you write your own implementation —
-please report what you found, including failures and mismatches, using
-[starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md).
-Open an issue on this repository with the filled-in template. Reports
+please report what you found, including failures and mismatches. Open a
+[reproduction report](https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml)
+on this repository; the form asks for the fields in
+[starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md). Reports
 from outside the project are exactly what this kit exists to collect;
 a mismatch report is as valuable as a matching one.
+
+The form includes four questions about your relationship to the project.
+VSO's [proposed counting criteria](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-counting-criteria.md)
+(§2, not yet adopted) require those disclosures before a report can be
+counted as independent verification or reproduction. A report without them
+is still welcome; it will not be counted.
 
 ## Related repositories
 
 - Specification: https://github.com/veritaschain/vcp-spec (VCP v1.2, tag `v1.2.0`)
 - Reference implementation: https://github.com/veritaschain/vcp-sdk
 - VAP framework and LTEP-CA01: https://github.com/veritaschain/vap-spec
+- Announcement of 16 December 2026: https://veritaschain.org/vso/announcements/2026-12-16-vcp-reproduction-kit/
+
+This kit is separate from the
+[research reproduction kit of 24 October 2026](https://github.com/veritaschain/vap-spec/tree/main/research-distribution/2026-10-24),
+which covers an experimental VAP research implementation.
 
 ## License
 

@@ -30,7 +30,8 @@ Specification: VCP v1.2 (tag `v1.2.0` in vcp-spec). Known spec/SDK divergences a
 
 ## Prerequisites
 
-- Python 3.10+ (3.12 recommended) with `pip`. Dependencies (from the SDK's `pyproject.toml`): build `setuptools>=77`, runtime `cryptography>=41`, test extra `pytest>=7`, `rfc8785>=0.1.4`, `jsonschema>=4.18`. `fetch.sh` downloads them as wheels into `vendor/wheels/`; wheels are platform/Python specific, so fetch on the same machine you run on.
+- Python 3.10+ (3.12 recommended) with `pip`. Dependencies (from the SDK's `pyproject.toml`): build `setuptools>=77`, runtime `cryptography>=41`, test extra `pytest>=7`, `rfc8785>=0.1.4`, `jsonschema>=4.18`; these lower bounds are in [requirements.in](requirements.in). `fetch.sh` downloads them as wheels into `vendor/wheels/`; wheels are platform/Python specific, so fetch on the same machine you run on.
+- By default the kit installs the exact versions in [requirements.lock](requirements.lock) (cryptography 51.0.1, pytest 9.2.0, setuptools 84.2.1, rfc8785 0.1.4, jsonschema 4.26.0 and their transitive dependencies), each checked against a SHA-256 hash at download and again at install. Results from two dates are then comparable. `./fetch.sh --latest` ignores the lock and takes the newest versions that satisfy `requirements.in`; `results/summary.json` records which mode was used and `results/pip-freeze.txt` the installed versions.
 - Node.js 24 (LTEP-CA01 checker uses built-in modules only).
 - `git`, and network access for the fetch step only.
 
@@ -38,9 +39,11 @@ Specification: VCP v1.2 (tag `v1.2.0` in vcp-spec). Known spec/SDK divergences a
 
 ```sh
 ./fetch.sh   # network: clone both repos at the pinned commits into ./src/,
-             #          download dependency wheels into ./vendor/wheels/
+             #          download the locked dependency wheels into ./vendor/wheels/
 ./run.sh     # offline: run SDK tests + LTEP-CA01 checks, write results/ summary
 ```
+
+`./fetch.sh --latest` downloads the newest dependency versions instead of the locked ones.
 
 `run.sh` is fully offline. It creates a local virtualenv under `.venv/`, installs dependencies only from `vendor/wheels/` (`pip --no-index`), builds the SDK from the pinned local checkout with `--no-build-isolation`, runs the Python tests, then runs the LTEP-CA01 checker and control tests with Node. It writes a machine-readable summary to `results/summary.json` and full logs to `results/`. A failed install step is reported as a failure; there is no silent fallback.
 
@@ -60,11 +63,14 @@ To run only one part: `./run.sh sdk` or `./run.sh ca01`.
 
 ## Report your run
 
-Copy [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md), fill in every field (environment, commits, commands, outputs, match/mismatch, duration), and attach `results/summary.json`. Negative results are as valuable as positive ones.
+Open a [reproduction report](https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml) on this repository; the form asks for the same fields as [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) (environment, commits, commands, outputs, match/mismatch, duration). Attach `results/summary.json` and `results/pip-freeze.txt`. Negative results are as valuable as positive ones.
+
+The form also asks four questions about your relationship to the project. VSO's [proposed counting criteria](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-counting-criteria.md) (§2, not yet adopted) require those disclosures before a report can be counted as independent verification or reproduction. A report without them is still welcome; it will not be counted.
 
 ## Status and limits
 
 - External implementations: **zero**. Evidence Packs accepted in a real procedure: **zero** (official disclosure, 2026-10-25 / 2026-12-15).
 - VAP v1.2.0 is Draft 3; LTEP is a pre-adoption proposal. No IETF/ISO adoption.
-- No conformance checklist exists yet; "passing this kit" is not a conformance claim.
-- This kit was assembled locally and has not been published. See VERIFICATION.md for what was and was not executed when it was prepared.
+- VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 17 December 2026 no reproduction report for this kit has been received.
+- A [self-assessment checklist](../conformance-checklist.md) was added on 17 December 2026. It is first-party and has not been adopted through VCP change control; "passing this kit" is not a conformance claim.
+- This kit was published on 16 December 2026 (commit `f96e73e`). See [VERIFICATION.md](VERIFICATION.md) for what was and was not executed before and after publication.
