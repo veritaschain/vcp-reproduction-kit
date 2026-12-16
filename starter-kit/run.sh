@@ -42,11 +42,20 @@ if [ "$PART" = "all" ] || [ "$PART" = "sdk" ]; then
     python3 -m venv .venv
   fi
   # No fallback: any install failure must surface as a nonzero exit code.
+  # In locked mode every wheel is checked against requirements.lock again
+  # at install time. The installed versions are written to
+  # results/pip-freeze.txt so a report can state exactly what ran.
   run_step sdk-install bash -ec '
-    .venv/bin/python -m pip install --quiet --no-index --find-links vendor/wheels \
-      "setuptools>=77" "cryptography>=41" "pytest>=7" "rfc8785>=0.1.4" "jsonschema>=4.18"
+    if [ "$(cat vendor/dependency-mode 2>/dev/null)" = "locked" ]; then
+      .venv/bin/python -m pip install --quiet --no-index --find-links vendor/wheels \
+        --require-hashes -r requirements.lock
+    else
+      .venv/bin/python -m pip install --quiet --no-index --find-links vendor/wheels \
+        -r requirements.in
+    fi
     .venv/bin/python -m pip install --quiet --no-index --no-build-isolation --no-deps \
       -e src/vcp-sdk/python
+    .venv/bin/python -m pip list --format=freeze > results/pip-freeze.txt
   '
   run_step sdk-tests .venv/bin/python -m pytest src/vcp-sdk/python/tests -q
 fi
@@ -69,6 +78,7 @@ END_TS="$(date +%s)"
   echo "  \"kit\": \"vcp-vap-reproduction-starter-kit\","
   echo "  \"sdk_commit\": \"$(git -C src/vcp-sdk rev-parse HEAD 2>/dev/null || echo unknown)\","
   echo "  \"vap_commit\": \"$(git -C src/vap-spec rev-parse HEAD 2>/dev/null || echo unknown)\","
+  echo "  \"dependency_mode\": \"$(cat vendor/dependency-mode 2>/dev/null || echo unrecorded)\","
   echo "  \"python\": \"$(python3 --version 2>&1)\","
   echo "  \"node\": \"$(node --version 2>&1)\","
   echo "  \"total_duration_seconds\": $((END_TS - START_TS)),"

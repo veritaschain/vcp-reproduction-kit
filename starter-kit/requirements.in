@@ -1,0 +1,9 @@
+# Top-level dependencies of the starter kit, following vcp-sdk
+# python/pyproject.toml at the pinned commit:
+# build: setuptools>=77; runtime: cryptography>=41;
+# test extra: pytest>=7, rfc8785>=0.1.4, jsonschema>=4.18.
+setuptools>=77
+cryptography>=41
+pytest>=7
+rfc8785>=0.1.4
+jsonschema>=4.18

@@ -6,6 +6,15 @@ cd "$(dirname "$0")"
 SDK_COMMIT="adc72f0eadd3fb30e462b7d4ed51ec225e178c81"
 VAP_COMMIT="5f3ec284e3b94f598b92cf90079c79eabec0d661"
 
+# Dependency mode. Default: the exact versions in requirements.lock, each
+# checked against its SHA-256 hash. "--latest" ignores the lock and takes the
+# newest versions that satisfy requirements.in; say so in your report.
+case "${1:-}" in
+  "")       DEP_MODE="locked" ;;
+  --latest) DEP_MODE="latest" ;;
+  *) echo "usage: ./fetch.sh [--latest]" >&2; exit 2 ;;
+esac
+
 fetch() {
   local url="$1" dir="$2" commit="$3"
   if [ -d "src/$dir/.git" ]; then
@@ -28,14 +37,23 @@ fetch https://github.com/veritaschain/vcp-sdk.git vcp-sdk "$SDK_COMMIT"
 fetch https://github.com/veritaschain/vap-spec.git vap-spec "$VAP_COMMIT"
 
 # Python dependencies, downloaded as wheels so run.sh needs no network.
-# Versions follow src/vcp-sdk/python/pyproject.toml at the pinned commit:
-# build: setuptools>=77; runtime: cryptography>=41;
-# test extra: pytest>=7, rfc8785>=0.1.4, jsonschema>=4.18.
+# requirements.in follows src/vcp-sdk/python/pyproject.toml at the pinned
+# commit (build: setuptools>=77; runtime: cryptography>=41;
+# test extra: pytest>=7, rfc8785>=0.1.4, jsonschema>=4.18).
+# requirements.lock pins every package, including transitive ones, to one
+# version with SHA-256 hashes; pip refuses a file whose hash differs.
 # Wheels are platform/Python specific: fetch on the same machine you run on.
-echo "Downloading Python dependency wheels into vendor/wheels/"
+# vendor/wheels is emptied first so that two modes never mix.
+echo "Downloading Python dependency wheels into vendor/wheels/ (mode: $DEP_MODE)"
+rm -rf vendor/wheels
 mkdir -p vendor/wheels
-python3 -m pip download --quiet --dest vendor/wheels \
-  "setuptools>=77" "cryptography>=41" "pytest>=7" "rfc8785>=0.1.4" "jsonschema>=4.18"
+if [ "$DEP_MODE" = "locked" ]; then
+  python3 -m pip download --quiet --dest vendor/wheels \
+    --require-hashes -r requirements.lock
+else
+  python3 -m pip download --quiet --dest vendor/wheels -r requirements.in
+fi
+echo "$DEP_MODE" > vendor/dependency-mode
 ls vendor/wheels
 
 echo "Fetch complete. From here on, ./run.sh works offline."

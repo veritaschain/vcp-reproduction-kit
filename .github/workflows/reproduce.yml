@@ -1,0 +1,66 @@
+name: Rerun the reproduction kit
+# First-party rerun on GitHub-hosted runners. It shows that the published
+# counts still come out at the pinned commits with the locked dependencies.
+# It is not an independent reproduction.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reproduce-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kit:
+    name: kit (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Fetch pinned sources and locked dependencies
+        working-directory: starter-kit
+        run: ./fetch.sh
+      - name: Run the SDK tests and the LTEP-CA01 checks offline
+        working-directory: starter-kit
+        env:
+          PIP_NO_INDEX: '1'
+        run: ./run.sh
+      - name: Compare with the published counts
+        working-directory: starter-kit
+        run: |
+          cat results/summary.json
+          grep -F '"dependency_mode": "locked"' results/summary.json
+          grep -E '^357 passed' results/sdk-tests.log
+          grep -F 'Verified 8 Ed25519 signatures and 9 SHA-256 fields' results/ca01-verify.log
+          # Node.js 22 prints "# tests 58"; Node.js 24 prints "ℹ tests 58".
+          grep -E ' tests 58$' results/ca01-controls.log
+          grep -E ' pass 58$' results/ca01-controls.log
+          grep -E ' fail 0$' results/ca01-controls.log
+      - name: Run the SDK-independent verifier against every vector
+        working-directory: independent-verifier
+        run: |
+          ../starter-kit/.venv/bin/python run_vectors.py | tee ../starter-kit/results/verifier.log
+          grep -F 'TOTAL 5366/5366 passed' ../starter-kit/results/verifier.log
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-python-${{ matrix.python }}
+          path: starter-kit/results/
+          if-no-files-found: warn

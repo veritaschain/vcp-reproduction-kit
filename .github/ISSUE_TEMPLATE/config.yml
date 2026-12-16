@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Specification ambiguity or erratum (VCP)
+    url: https://github.com/veritaschain/vcp-spec/issues
+    about: Report a place where the VCP specification text is ambiguous or contradicts itself.
+  - name: Security policy
+    url: https://github.com/veritaschain/.github/blob/main/SECURITY.md
+    about: Report a suspected vulnerability privately rather than in a public issue.

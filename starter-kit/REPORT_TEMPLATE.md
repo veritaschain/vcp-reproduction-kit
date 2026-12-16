@@ -1,6 +1,8 @@
 # Reproduction Report — VCP/VAP Starter Kit
 
-Copy this file, fill in every field, and attach `results/summary.json` plus the step logs.
+Use the [reproduction report form](https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml),
+which asks for these fields, or copy this file into a new issue. Fill in every
+field and attach `results/summary.json` plus the step logs.
 Negative or partial results are welcome; do not omit failures.
 
 ## Reporter
@@ -8,7 +10,26 @@ Negative or partial results are welcome; do not omit failures.
 - Name / affiliation (or "anonymous"):
 - Date of run (with timezone):
 - Ran it myself / reported by someone else:
-- Independence: any relationship to VeritasChain Co., Ltd. / VSO? (none / describe)
+
+## Independence disclosures
+
+VSO's proposed counting criteria (§2, not yet adopted) ask for these four
+factors with any result that might be counted as independent verification or
+reproduction, plus two statements about the run. Answer "none" where that is
+the answer. A report that leaves them blank is still welcome; it will not be
+counted.
+
+- Involvement in building or running what is under test (vcp-sdk, the test
+  vectors, LTEP-CA01, this kit):
+- Who controlled the environment the run took place in:
+- Can VeritasChain Co., Ltd. / VSO change or approve your conclusion before
+  it is published? (no / describe)
+- Financial or contractual relationships with VeritasChain Co., Ltd. / VSO
+  (none / describe; payment alone neither establishes nor excludes
+  independence):
+- Did anyone on the VSO side explain or adjust the run before or during it?
+  (no / describe what was supplied):
+- Did you record this result yourself? (yes / describe):
 
 ## Environment
 
@@ -16,7 +37,8 @@ Negative or partial results are welcome; do not omit failures.
 - CPU architecture:
 - Python version (`python3 --version`):
 - Node.js version (`node --version`):
-- cryptography / pytest versions (if known):
+- Dependency mode (`dependency_mode` in `results/summary.json`): locked / latest
+- Installed versions: attach `results/pip-freeze.txt`
 - Network during run: fetch only / fully offline / other
 
 ## Sources (pinned commits)
