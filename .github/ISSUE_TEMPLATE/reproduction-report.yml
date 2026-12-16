@@ -1,0 +1,128 @@
+name: Reproduction report
+description: Report what happened when you ran the kit or checked your own implementation against the vectors. Failures and mismatches are as useful as matches.
+title: "Reproduction report: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for running the kit. This form asks for the same fields as
+        `starter-kit/REPORT_TEMPLATE.md`. Issues are public: do not paste
+        secrets or private data.
+
+        The kit is first-party material. A report does not become an
+        "independent reproduction" in VSO's published figures automatically:
+        VSO's proposed counting criteria (section 2, not yet adopted) require
+        the disclosures in the second part of this form. A report without
+        them is still welcome; it will not be counted.
+  - type: input
+    id: reporter
+    attributes:
+      label: Name and affiliation
+      description: Or "anonymous".
+    validations:
+      required: true
+  - type: input
+    id: run-date
+    attributes:
+      label: Date of the run, with time zone
+    validations:
+      required: true
+  - type: dropdown
+    id: who-ran
+    attributes:
+      label: Who ran it
+      options:
+        - I ran it myself
+        - I am reporting a run by someone else
+    validations:
+      required: true
+  - type: textarea
+    id: involvement
+    attributes:
+      label: "Independence 1 of 4: involvement"
+      description: Were you involved in building or running what is under test (vcp-sdk, the test vectors, LTEP-CA01, this kit)? Answer "none" if not.
+    validations:
+      required: false
+  - type: textarea
+    id: environment-control
+    attributes:
+      label: "Independence 2 of 4: control of the environment"
+      description: Who controlled the machine and environment the run took place in?
+    validations:
+      required: false
+  - type: textarea
+    id: conclusion-control
+    attributes:
+      label: "Independence 3 of 4: control of the conclusion"
+      description: Can VeritasChain Co., Ltd. or VSO change or approve your conclusion before it is published? Answer "no" if not.
+    validations:
+      required: false
+  - type: textarea
+    id: relationships
+    attributes:
+      label: "Independence 4 of 4: financial or contractual relationships"
+      description: Any financial or contractual relationship with VeritasChain Co., Ltd. or VSO. Answer "none" if none. Payment alone neither establishes nor excludes independence; it is disclosed.
+    validations:
+      required: false
+  - type: textarea
+    id: producer-help
+    attributes:
+      label: Explanation or adjustment by the VSO side
+      description: Did anyone on the VSO side explain or adjust the run before or during it? If so, what was supplied? Answer "no" if not.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, CPU architecture, `python3 --version`, `node --version`, and the dependency mode from `results/summary.json` (locked or latest).
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: |
+        Output of `git -C src/vcp-sdk rev-parse HEAD` and `git -C src/vap-spec rev-parse HEAD`, the commit of this kit, and any local modification (with a diff).
+        For LTEP-CA01, the byte count and SHA-256 of the input as received (expected: 6,201 bytes, e5bf5018d58be8800b1564e7c509ff5e79598ef9c4b42e0ca6e85c7d9d12de5d).
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands
+      description: The exact commands you ran.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: |
+        Per step (sdk-install, sdk-tests, ca01-verify, ca01-controls, SDK-independent verifier): exit code, duration, and counts.
+        Attach `results/summary.json`, `results/pip-freeze.txt` and the step logs by dragging them into this box.
+    validations:
+      required: true
+  - type: textarea
+    id: mismatches
+    attributes:
+      label: Mismatches and first divergence
+      description: Test name, expected value and actual value for the first divergence, if any. "None" if everything matched.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Interpretation
+      description: Anything that surprised you or contradicted the README or INTERPRETATIONS.md. If you implemented from the specification alone, where did your implementation diverge from the SDK?
+    validations:
+      required: false
+  - type: textarea
+    id: untested
+    attributes:
+      label: Untested
+      description: Parts you did not run, and why.
+    validations:
+      required: false
