@@ -71,6 +71,6 @@ The form also asks four questions about your relationship to the project. VSO's 
 
 - External implementations: **zero**. Evidence Packs accepted in a real procedure: **zero** (official disclosure, 2026-10-25 / 2026-12-15).
 - VAP v1.2.0 is Draft 3; LTEP is a pre-adoption proposal. No IETF/ISO adoption.
-- VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 17 December 2026 no reproduction report for this kit has been received.
+- VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 29 December 2026 one report for this kit had been received; it is not counted ([details](../README.md#reports-received)).
 - A [self-assessment checklist](../conformance-checklist.md) was added on 17 December 2026. It is first-party and has not been adopted through VCP change control; "passing this kit" is not a conformance claim.
 - This kit was published on 16 December 2026 (commit `f96e73e`). See [VERIFICATION.md](VERIFICATION.md) for what was and was not executed before and after publication.
