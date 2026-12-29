@@ -30,7 +30,9 @@ VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDK
 正直な現状: VCP v1.2は仕様GAですが、**外部実装はゼロ、実際の手続きで
 受理されたEvidence Packもゼロ**です。独立した検証・再現の件数は、VSOは
 公表していません（[2026年12月15日のメモ](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)）。
-このキットへの再現報告は、2026年12月17日時点で受け取っていません。
+このキットへの再現報告は、2026年12月29日時点で1件受け取っています
+（[2026年12月24日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/2)）。独立した再現の件数には
+数えていません。内容と理由は[受け取った報告](#reports-received)にあります。
 VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装
 から生成されたものです。
 
@@ -80,6 +82,35 @@ runners for every change and once a week; that is also first-party.
   Ed25519 acceptance/rejection, hostile inputs, and interoperability
   boundaries.
 
+## Reports received
+
+As of 29 December 2026, VSO had received one reproduction report for this kit.
+
+| Report | What was run | Reported result |
+|---|---|---|
+| [Report by `b7n0de`](https://github.com/veritaschain/vcp-reproduction-kit/issues/2), filed 24 December 2026 (UTC) | Kit `c73edc9` with locked dependencies, run twice on 20 December 2026 (UTC). Ubuntu 22.04.5 x86_64, Python 3.10.12, Node.js v24.19.0 | Both runs gave the expected counts: 357 SDK tests, 8 signatures and 9 SHA-256 fields, 58 control tests, 5,366 / 5,366 vector cases. No mismatches |
+
+The reporter states that:
+
+- they did not build the SDK, the test vectors, LTEP-CA01 or this kit, but had
+  run an earlier version of the kit on 16 December;
+- an automated agent session carried out the runs on a server they own, and
+  nobody from VeritasChain or VSO had access to it;
+- they have no financial or contractual relationship with VeritasChain or VSO;
+- nobody on the VSO side explained or adjusted anything.
+
+These are the reporter's own statements. VSO did not observe the runs. This
+entry is based on the text of the report; the attached logs were not reviewed
+for it.
+
+As reported, the first-party implementation reproduced its own vectors and the
+LTEP-CA01 checks on a server outside VSO. The report says itself that this is
+not an independent verification of the specification. VSO has not counted it as an
+independent reproduction, because the
+[proposed counting criteria](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-counting-criteria.md)
+have not been adopted. The report does not change the count of external
+implementations, which is zero.
+
 ## Honest limitations
 
 - **First-party authorship.** Both the starter kit and the SDK-independent
@@ -93,8 +124,8 @@ runners for every change and once a week; that is also first-party.
 - **No count of independent reproductions.** VSO reports no count of
   independent verifications or reproductions
   ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)).
-  As of 17 December 2026 no reproduction report for this kit has been
-  received.
+  As of 29 December 2026 one report for this kit had been received; it is
+  not counted ([details](#reports-received)).
 - **Interpretation dependence.** The verifier follows the choices
   declared in vcp-sdk's `INTERPRETATIONS.md` (I-1 to I-7). Where the
   specification text and the SDK diverge — for example the illustrative
