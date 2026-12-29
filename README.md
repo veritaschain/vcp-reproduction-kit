@@ -33,6 +33,8 @@ VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDK
 このキットへの再現報告は、2026年12月29日時点で1件受け取っています
 （[2026年12月24日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/2)）。独立した再現の件数には
 数えていません。内容と理由は[受け取った報告](#reports-received)にあります。
+添付ログ6点は2026年12月29日にVSOが報告と突き合わせ、差異は見つかりませんでした
+（[ログ確認](#log-check-of-29-december-2026)。第一者による整合性の確認です）。
 VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装
 から生成されたものです。
 
@@ -99,9 +101,9 @@ The reporter states that:
 - they have no financial or contractual relationship with VeritasChain or VSO;
 - nobody on the VSO side explained or adjusted anything.
 
-These are the reporter's own statements. VSO did not observe the runs. This
-entry is based on the text of the report; the attached logs were not reviewed
-for it.
+These are the reporter's own statements. VSO did not observe the runs. It
+compared the attached logs with the report on 29 December 2026
+([log check](#log-check-of-29-december-2026)).
 
 As reported, the first-party implementation reproduced its own vectors and the
 LTEP-CA01 checks on a server outside VSO. The report says itself that this is
@@ -110,6 +112,33 @@ independent reproduction, because the
 [proposed counting criteria](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-counting-criteria.md)
 have not been adopted. The report does not change the count of external
 implementations, which is zero.
+
+### Log check of 29 December 2026
+
+VSO read the six files attached to the report and compared them with its text.
+**It found no difference.** This is a first-party check of consistency, carried
+out with AI assistance. Anyone can repeat it with the files on the report page.
+
+| File | Bytes | SHA-256 | What it shows |
+|---|---|---|---|
+| `summary.json` | 676 | `591ee6adb54f67e9bea507fc5561c972f4d2f52b07675559d020d658f6446f75` | Both pinned commits, locked dependencies, Python 3.10.12, Node.js v24.19.0; four steps with exit code 0 |
+| `sdk-tests.log` | 513 | `515aaae7cffee37f31b609c24fb3981eee574fc272e15c33b2b0236b2170559e` | 357 passed, 6 subtests passed |
+| `ca01-verify.log` | 1,586 | `33ff312082c9654920577a2b41419663a6307ac23a4c408fdf32b688817a195f` | 8 signatures and 9 SHA-256 fields verified |
+| `ca01-controls.log` | 5,326 | `d5e8fefa991dcd49dbd414da5f67ccc635e98bca2822447ffd9e998689858275` | 58 tests, 58 passed, 0 failed |
+| `verifier.log` | 557 | `7a10c19887300c07c43643e9c039cf99a3e1c30ed2004ef2e310aeee90a39e6d` | 5,366 / 5,366, with the same 23 group totals as the report |
+| `pip-freeze.txt` | 363 | `10d7dca846b985d0fb645ba5f777d94546ce7a09b85b89c9722af54548562684` | All 18 locked packages at the versions `requirements.lock` gives for Python 3.10; the other two entries are `pip` and the SDK |
+
+For comparison, the same kit commit was run again on the VSO side with Python
+3.13.18 and Node.js v22.24.0. The counts were the same, and `ca01-verify.log` and
+`verifier.log` were byte-identical to the attached files.
+
+The files leave some points open:
+
+- They come from the first of the two runs. No logs of the second run are attached.
+- They contain no date or host name. When, where and by whom the kit was run
+  rests on the reporter's statement.
+- `ca01-verify.log` and `verifier.log` come out the same for anyone who runs the
+  kit, so those two do not show by themselves that this run took place.
 
 ## Honest limitations
 
