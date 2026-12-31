@@ -9,7 +9,7 @@ Negative or partial results are welcome; do not omit failures.
 
 - Name / affiliation (or "anonymous"):
 - Date of run (with timezone):
-- Ran it myself / reported by someone else:
+- Ran it myself / automated agent or CI job that I started / reported by someone else:
 
 ## Independence disclosures
 

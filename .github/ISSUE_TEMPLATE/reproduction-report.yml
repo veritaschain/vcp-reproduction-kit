@@ -34,6 +34,7 @@ body:
       label: Who ran it
       options:
         - I ran it myself
+        - An automated agent or CI job that I started and answer for
         - I am reporting a run by someone else
     validations:
       required: true
