@@ -4,7 +4,7 @@
 
 VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口です。`./fetch.sh` で固定コミットのソースを取得し（ネットワーク必要）、`./run.sh` でオフライン検証を実行します。結果は [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) で報告してください。
 
-正直な現状: VCP v1.2は仕様GAですが、**外部実装はゼロ、実際の手続きで受理されたEvidence Packもゼロ**です。VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装から生成されたもので、仕様から独立に導かれたものではありません。仕様とSDKの解釈差（INTERPRETATIONS.md I-1〜I-7、例: Merkle例示コードとRFC 6962の不一致、整数ハッシュのRFC 8785逸脱）により、仕様だけ読んで実装するとSDKと一致しない箇所があります。外部アンカーは必須要件ですがSDK範囲外のため、アンカー証明なしでは検証はINDETERMINATE止まりで、VALIDには到達しません。
+VCP v1.2は仕様GA、VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装から生成されたもので、仕様から独立に導かれたものではありません。仕様とSDKの解釈差（INTERPRETATIONS.md I-1〜I-7、例: Merkle例示コードとRFC 6962の不一致、整数ハッシュのRFC 8785逸脱）により、仕様だけ読んで実装するとSDKと一致しない箇所があります。外部アンカーは必須要件ですがSDK範囲外のため、アンカー証明なしでは検証はINDETERMINATE止まりで、VALIDには到達しません。
 
 ## What this is
 
@@ -69,7 +69,6 @@ The form also asks four questions about your relationship to the project. VSO's 
 
 ## Status and limits
 
-- External implementations: **zero**. Evidence Packs accepted in a real procedure: **zero** (official disclosure, 2026-10-25 / 2026-12-15).
 - VAP v1.2.0 is Draft 3; LTEP is a pre-adoption proposal. No IETF/ISO adoption.
 - VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 29 December 2026 one report for this kit had been received; it is not counted ([details](../README.md#reports-received)).
 - A [self-assessment checklist](../conformance-checklist.md) was added on 17 December 2026. It is first-party and has not been adopted through VCP change control; "passing this kit" is not a conformance claim.
