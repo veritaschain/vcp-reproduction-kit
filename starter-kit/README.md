@@ -13,7 +13,7 @@ A one-page entry point for independently reproducing:
 1. **vcp-sdk** (first-party reference implementation of VCP v1.2): its Python test suite, which includes test-vector verification (`vectors.json`, `hostile.json`, `interoperability-boundaries.json`).
 2. **LTEP-CA01** (synthetic case in vap-spec): the offline byte/signature/digest checker and its control tests.
 
-This kit does not certify conformance. There is no published conformance checklist yet, and a passing run shows only that the first-party code reproduces its own vectors and the synthetic case checks.
+This kit does not certify conformance. The [self-assessment checklist](../conformance-checklist.md) is first-party and has not been adopted through VCP change control, and a passing run shows only that the first-party code reproduces its own vectors and the synthetic case checks.
 
 ## Pinned sources
 
@@ -47,7 +47,9 @@ Specification: VCP v1.2 (tag `v1.2.0` in vcp-spec). Known spec/SDK divergences a
 
 `run.sh` is fully offline. It creates a local virtualenv under `.venv/`, installs dependencies only from `vendor/wheels/` (`pip --no-index`), builds the SDK from the pinned local checkout with `--no-build-isolation`, runs the Python tests, then runs the LTEP-CA01 checker and control tests with Node. It writes a machine-readable summary to `results/summary.json` and full logs to `results/`. A failed install step is reported as a failure; there is no silent fallback.
 
-To run only one part: `./run.sh sdk` or `./run.sh ca01`.
+To run only one part: `./run.sh sdk` or `./run.sh ca01`. `run.sh` accepts no other argument. An unknown one stops it with exit code 2 before anything is run or written.
+
+Both scripts also stop with exit code 2 if a file under `src/` has been changed or added since the checkout, and they list the files. Files that git ignores, such as caches from an earlier run, do not count. `./check-guards.sh` tests these refusals after a fetch. It does not run the SDK tests or the LTEP-CA01 checks.
 
 ## Expected output
 
@@ -70,6 +72,6 @@ The form also asks four questions about your relationship to the project. VSO's 
 ## Status and limits
 
 - VAP v1.2.0 is Draft 3; LTEP is a pre-adoption proposal. No IETF/ISO adoption.
-- VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 29 December 2026 one report for this kit had been received; it is not counted ([details](../README.md#reports-received)).
+- VSO reports no count of independent verifications or reproductions ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)). As of 2 January 2027 two reports for this kit had been received; neither is counted ([details](../README.md#reports-received)).
 - A [self-assessment checklist](../conformance-checklist.md) was added on 17 December 2026. It is first-party and has not been adopted through VCP change control; "passing this kit" is not a conformance claim.
 - This kit was published on 16 December 2026 (commit `f96e73e`). See [VERIFICATION.md](VERIFICATION.md) for what was and was not executed before and after publication.

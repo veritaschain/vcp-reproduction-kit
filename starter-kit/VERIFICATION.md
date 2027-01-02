@@ -13,6 +13,44 @@ Who ran what:
   (Claude, Anthropic) working at VSO's request in a cloud workspace.
 - **Run 5 (17 December 2026):** the repository's own workflow on
   GitHub-hosted runners.
+- **Run 6 (2 January 2027):** an AI assistant (Claude, Anthropic) working at
+  VSO's request in a cloud workspace.
+
+## Run 6 — 2027-01-02 18:35 JST (argument and source-tree checks)
+
+A [reproduction report](https://github.com/veritaschain/vcp-reproduction-kit/issues/6)
+of 1 January 2027 showed two defects in the scripts. Both were reproduced at
+kit `303099e` before the change:
+
+- `./run.sh sdks` ran no step, wrote a summary with an empty `steps` object
+  and exited 0.
+- After one line was appended to `src/vcp-sdk/README.md`, `./fetch.sh` exited 0
+  with "Fetch complete", and the change was still in place.
+
+`run.sh` now refuses any argument other than `all`, `sdk` or `ca01`. Both
+scripts now refuse a changed or added file under `src/`. `check-guards.sh`
+tests these refusals.
+
+Environment: Python 3.13.18, Node.js v22.24.0, Linux x86_64. Node.js 24 is the
+documented prerequisite; this run used 22. The pinned commits are unchanged.
+
+| Check, with the changed scripts | Result |
+|---|---|
+| `./check-guards.sh` after `./fetch.sh`, before any run | All 8 lines `ok`. `run.sh` refused an unknown argument, a second argument, a changed file and an added file, each with exit code 2. `fetch.sh` refused the changed file and the added file with exit code 2. `src/` was put back and no `results/` directory was created |
+| `PIP_NO_INDEX=1 ./run.sh` | Exit 0. 357 passed, 6 subtests passed; 8 signatures and 9 SHA-256 fields verified; 58 control tests, 58 passed, 0 failed |
+| `./check-guards.sh` again | All 8 lines `ok`; `results/summary.json` unchanged |
+| `./run.sh sdk`, `./run.sh ca01`, `./run.sh all` | Exit 0 each |
+| `./fetch.sh` on the clean tree | Exit 0 |
+| SDK-independent verifier, `python -I run_vectors.py` | 5,366 / 5,366 |
+| `./check-guards.sh` with the `run.sh` and `fetch.sh` of `303099e` put back | Exit 1. All six refusal checks failed and `results/summary.json` was overwritten, as expected against the old scripts |
+
+Not tested in this run: Node.js 24, Python 3.10 and 3.12, macOS, Windows,
+`./fetch.sh --latest`. The repository workflow runs `check-guards.sh` on
+GitHub-hosted runners with Node.js 24 and Python 3.10, 3.12 and 3.13.
+
+The report's other point about `run.sh`, that a failed install step does not
+stop the test step, was confirmed by reading and is unchanged. The overall
+exit code is nonzero in that case.
 
 ## Run 5 — 2026-12-17 01:44 JST (GitHub-hosted runners, Node.js 24)
 

@@ -7,10 +7,17 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
+# Accept only the documented arguments. An unknown value used to run no step,
+# write a summary with an empty "steps" object and exit 0.
 PART="${1:-all}"
-mkdir -p results
-SUMMARY="results/summary.json"
-START_TS="$(date +%s)"
+if [ "$#" -gt 1 ]; then
+  echo "usage: ./run.sh [all|sdk|ca01]" >&2
+  exit 2
+fi
+case "$PART" in
+  all|sdk|ca01) ;;
+  *) echo "usage: ./run.sh [all|sdk|ca01]" >&2; exit 2 ;;
+esac
 
 declare -A STATUS DURATION
 
@@ -32,6 +39,27 @@ if [ ! -d src/vcp-sdk ] || [ ! -d src/vap-spec ]; then
   echo "Sources missing. Run ./fetch.sh first." >&2
   exit 2
 fi
+
+# Refuse to run on a modified source tree. The summary records the commit of
+# each checkout, and a changed or added file under src/ would otherwise go into
+# a run that the summary describes as pinned. Files that git ignores, such as
+# caches written by an earlier run, do not count.
+for d in src/vcp-sdk src/vap-spec; do
+  if ! changed="$(git -C "$d" status --porcelain 2>&1)"; then
+    echo "Cannot read the state of $d: $changed" >&2
+    exit 2
+  fi
+  if [ -n "$changed" ]; then
+    echo "$d differs from its commit. Nothing was run." >&2
+    printf '%s\n' "$changed" | head -n 20 >&2
+    echo "Restore these files or start from a clean copy, then run ./fetch.sh again." >&2
+    exit 2
+  fi
+done
+
+mkdir -p results
+SUMMARY="results/summary.json"
+START_TS="$(date +%s)"
 
 if [ "$PART" = "all" ] || [ "$PART" = "sdk" ]; then
   if [ ! -d vendor/wheels ]; then

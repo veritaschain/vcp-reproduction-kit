@@ -30,6 +30,17 @@ fetch() {
     echo "ERROR: $dir at $actual, expected $commit" >&2
     exit 1
   fi
+  # The commit alone does not show that the files are the pinned ones: a local
+  # change under src/ survives "git checkout <commit>". Files that git ignores
+  # do not count.
+  local changed
+  changed="$(git -C "src/$dir" status --porcelain)"
+  if [ -n "$changed" ]; then
+    echo "ERROR: src/$dir differs from $commit:" >&2
+    printf '%s\n' "$changed" | head -n 20 >&2
+    echo "Restore these files or start from a clean copy, then run ./fetch.sh again." >&2
+    exit 2
+  fi
   echo "$dir pinned at $actual"
 }
 
