@@ -36,6 +36,9 @@ jobs:
       - name: Fetch pinned sources and locked dependencies
         working-directory: starter-kit
         run: ./fetch.sh
+      - name: Check that the scripts refuse an unknown argument and a changed source tree
+        working-directory: starter-kit
+        run: ./check-guards.sh
       - name: Run the SDK tests and the LTEP-CA01 checks offline
         working-directory: starter-kit
         env:

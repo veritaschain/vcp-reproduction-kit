@@ -27,11 +27,15 @@ VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDK
 （項目は [starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md) と同じ）で
 報告してください。
 
-このキットへの再現報告は、2026年12月29日時点で1件受け取っています
-（[2026年12月24日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/2)）。独立した再現の件数には
+このキットへの再現報告は、2027年1月2日時点で2件受け取っています
+（[2026年12月24日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/2)、
+[2027年1月1日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/6)）。どちらも独立した再現の件数には
 数えていません。内容と理由は[受け取った報告](#reports-received)にあります。
-添付ログ6点は2026年12月29日にVSOが報告と突き合わせ、差異は見つかりませんでした
+1件目の添付ログ6点は2026年12月29日にVSOが報告と突き合わせ、差異は見つかりませんでした
 （[ログ確認](#log-check-of-29-december-2026)。第一者による整合性の確認です）。
+2件目はファイルの添付がなく、ログの確認はしていません。2件目が指摘したスクリプトの不具合2点
+（誤った引数でも終了コード0になる、`src/` の変更を検査しない）は修正済みです
+（[1月1日の報告](#report-of-1-january-2027)）。
 VAPはDraft 3、LTEPは正式採用前の提案です。テストベクターはfirst-party実装
 から生成されたものです。
 
@@ -83,13 +87,14 @@ runners for every change and once a week; that is also first-party.
 
 ## Reports received
 
-As of 29 December 2026, VSO had received one reproduction report for this kit.
+As of 2 January 2027, VSO had received two reproduction reports for this kit.
 
 | Report | What was run | Reported result |
 |---|---|---|
 | [Report by `b7n0de`](https://github.com/veritaschain/vcp-reproduction-kit/issues/2), filed 24 December 2026 (UTC) | Kit `c73edc9` with locked dependencies, run twice on 20 December 2026 (UTC). Ubuntu 22.04.5 x86_64, Python 3.10.12, Node.js v24.19.0 | Both runs gave the expected counts: 357 SDK tests, 8 signatures and 9 SHA-256 fields, 58 control tests, 5,366 / 5,366 vector cases. No mismatches |
+| [Report by Fabio Baruch](https://github.com/veritaschain/vcp-reproduction-kit/issues/6) (`FABIOEVERTON`), filed 1 January 2027 (UTC) | Kit `9617229` with locked dependencies, run once on 1 January 2027 (UTC), then the SDK-independent verifier. Linux x86_64, Python 3.12.3, Node.js v24.22.1 | The expected counts: 357 SDK tests, 8 signatures and 9 SHA-256 fields, 58 control tests, 5,366 / 5,366 vector cases. No mismatches. Two defects found in the scripts afterwards ([details](#report-of-1-january-2027)) |
 
-The reporter states that:
+The reporter of the first report states that:
 
 - they did not build the SDK, the test vectors, LTEP-CA01 or this kit, but had
   run an earlier version of the kit on 16 December;
@@ -136,6 +141,65 @@ The files leave some points open:
 - `ca01-verify.log` and `verifier.log` come out the same for anyone who runs the
   kit, so those two do not show by themselves that this run took place.
 
+### Report of 1 January 2027
+
+The reporter states that:
+
+- he was not involved in building the SDK, the test vectors, LTEP-CA01 or this
+  kit, and had earlier published an external review of LTEP-CA01;
+- an automated agent carried out the run on his machine at his instruction, and
+  he answers for it;
+- VeritasChain and VSO cannot change or approve his conclusion before it is
+  published;
+- he has no financial or contractual relationship with VeritasChain or VSO;
+- nobody on the VSO side explained or adjusted the run, and the request to run
+  the kit came from Tokachi Kamimura, with the instruction not to ask how to
+  run it.
+
+These are the reporter's own statements. VSO did not observe the run. On the
+last point VSO confirms its own part: it asked the reporter by direct message
+on 1 January 2027 to run the kit and to file the report himself.
+
+The report gives the sizes and SHA-256 digests of seven result files and
+attaches no files, so VSO has made no log check. The digests given for
+`ca01-verify.log` and `verifier.log` equal those in the
+[table above](#log-check-of-29-december-2026); those two files come out the
+same for every run. On 2 January 2027 VSO asked the reporter for the files, and
+for confirmation that the posted text is his final statement, because its
+appendix still carries two drafting notes. He confirmed the same day that the
+text as posted is his final statement, including his name and the four
+disclosure answers of the form. No files have been attached.
+
+After the run, the reporter tested how the scripts fail. VSO repeated the first
+two tests on 2 January 2027 at kit `303099e`. This was a first-party check,
+carried out with AI assistance
+([Run 6](starter-kit/VERIFICATION.md)).
+
+| Reported | VSO's check | Now |
+|---|---|---|
+| `./run.sh` with a mistyped argument ran no step, wrote a summary without steps and exited 0 | Reproduced | Fixed: exit code 2, nothing run or written |
+| A changed file under `src/` survived `./fetch.sh`, which still reported the pinned commit | Reproduced | Fixed: `fetch.sh` and `run.sh` stop with exit code 2 and list the files |
+| `starter-kit/README.md` said that no conformance checklist had been published | Confirmed | Corrected |
+| A failed install step does not stop the test step. The overall exit code is still nonzero | Confirmed by reading `run.sh` | Unchanged |
+| One flipped bit in a copy of the LTEP-CA01 input made the checker exit 1 | Not repeated | No change needed |
+
+The report also makes points about how the kit describes itself and about what
+a report should contain:
+
+- the directory name `independent-verifier/`;
+- a summary that records no date, host or kit commit;
+- a run record that binds the result files to the kit commit and a time;
+- a negative control in every report;
+- totals that show how much of 5,366 is one group (4,489 cases are in the
+  `numbers` group).
+
+These are open. They bear on the counting criteria, which are
+[under comment](https://github.com/veritaschain/vap-spec/issues/271).
+
+The report describes itself as a rerun of first-party code by an automated
+agent at the reporter's direction, with experiments added. It says that it
+should not be counted as independent verification. VSO has not counted it.
+
 ## Honest limitations
 
 - **First-party authorship.** Both the starter kit and the SDK-independent
@@ -148,8 +212,8 @@ The files leave some points open:
 - **No count of independent reproductions.** VSO reports no count of
   independent verifications or reproductions
   ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)).
-  As of 29 December 2026 one report for this kit had been received; it is
-  not counted ([details](#reports-received)).
+  As of 2 January 2027 two reports for this kit had been received; neither
+  is counted ([details](#reports-received)).
 - **Interpretation dependence.** The verifier follows the choices
   declared in vcp-sdk's `INTERPRETATIONS.md` (I-1 to I-7). Where the
   specification text and the SDK diverge — for example the illustrative
