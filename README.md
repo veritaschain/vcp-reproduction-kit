@@ -166,7 +166,9 @@ attaches no files, so VSO has made no log check. The digests given for
 [table above](#log-check-of-29-december-2026); those two files come out the
 same for every run. On 2 January 2027 VSO asked the reporter for the files, and
 for confirmation that the posted text is his final statement, because its
-appendix still carries two drafting notes.
+appendix still carries two drafting notes. He confirmed the same day that the
+text as posted is his final statement, including his name and the four
+disclosure answers of the form. No files have been attached.
 
 After the run, the reporter tested how the scripts fail. VSO repeated the first
 two tests on 2 January 2027 at kit `303099e`. This was a first-party check,
