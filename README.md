@@ -27,9 +27,6 @@ VCP v1.2 / VAP（LTEP-CA01）を第三者が再現するための入口と、SDK
 （項目は [starter-kit/REPORT_TEMPLATE.md](starter-kit/REPORT_TEMPLATE.md) と同じ）で
 報告してください。
 
-正直な現状: VCP v1.2は仕様GAですが、**外部実装はゼロ、実際の手続きで
-受理されたEvidence Packもゼロ**です。独立した検証・再現の件数は、VSOは
-公表していません（[2026年12月15日のメモ](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)）。
 このキットへの再現報告は、2026年12月29日時点で1件受け取っています
 （[2026年12月24日UTCの報告](https://github.com/veritaschain/vcp-reproduction-kit/issues/2)）。独立した再現の件数には
 数えていません。内容と理由は[受け取った報告](#reports-received)にあります。
@@ -110,8 +107,7 @@ LTEP-CA01 checks on a server outside VSO. The report says itself that this is
 not an independent verification of the specification. VSO has not counted it as an
 independent reproduction, because the
 [proposed counting criteria](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-counting-criteria.md)
-have not been adopted. The report does not change the count of external
-implementations, which is zero.
+have not been adopted.
 
 ### Log check of 29 December 2026
 
@@ -148,8 +144,7 @@ The files leave some points open:
   that a separate implementation written from the specification plus
   the published interpretation notes reaches the same answers; they do
   not count as third-party reproduction or as an external
-  implementation. External implementations remain at zero, and no
-  Evidence Pack has been accepted in a real procedure.
+  implementation.
 - **No count of independent reproductions.** VSO reports no count of
   independent verifications or reproductions
   ([note of 15 December 2026](https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md)).
